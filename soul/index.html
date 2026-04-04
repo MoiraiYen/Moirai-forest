@@ -59,12 +59,21 @@
         }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         
-        .soul-question { color: #ffeb3b; font-style: italic; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; }
+        .oil-title { color: var(--primary-gold); margin-top: 0; font-size: 1.4rem; }
+        .soul-question { color: #ffeb3b; font-style: italic; margin: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 15px; line-height: 1.6; }
+        
+        .usage-section { margin: 15px 0; font-size: 0.95rem; line-height: 1.6; color: #fff; }
+        .usage-tag { color: var(--primary-gold); font-weight: bold; margin-right: 5px; }
 
-        /* 左右分流按鈕區樣式 */
-        .split-cta-container { 
-            display: flex; gap: 10px; margin-top: 20px; margin-bottom: 20px; 
+        .science-note {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 15px; border-radius: 8px;
+            margin: 15px 0; font-size: 0.85rem;
+            color: #a0d8ef; border-left: 3px solid #4fc3f7;
+            line-height: 1.5;
         }
+
+        .split-cta-container { display: flex; gap: 10px; margin-top: 25px; margin-bottom: 20px; }
         .split-btn {
             flex: 1; text-decoration: none; padding: 12px 8px; border-radius: 10px;
             font-size: 0.85rem; font-weight: bold; text-align: center;
@@ -82,7 +91,6 @@
         }
         .cta-fb { background: rgba(24, 119, 242, 0.15); color: #fff; border: 1px solid var(--fb-blue); }
         .cta-ig { background: rgba(225, 48, 108, 0.15); color: #fff; border: 1px solid var(--ig-pink); }
-        .cta-link:hover, .split-btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
     </style>
 </head>
 <body>
@@ -103,9 +111,17 @@
     <button class="spin-btn" onclick="spinWheel()">點我開始抽籤</button>
 
     <div id="result-box">
-        <h2 id="oil-name" style="color: var(--primary-gold); margin-top: 0;"></h2>
+        <h2 id="oil-name" class="oil-title"></h2>
         <p id="oil-msg" style="line-height: 1.6;"></p>
+        
         <div class="soul-question" id="oil-question"></div>
+
+        <div class="usage-section">
+            <span class="usage-tag">🌟 建議用法：</span>
+            <span id="oil-usage"></span>
+        </div>
+
+        <div id="oil-science" class="science-note"></div>
 
         <div class="split-cta-container">
             <a href="#" class="split-btn btn-left" onclick="alert('🌱 靈魂家人專屬學習區籌備中，敬請期待！'); return false;">
@@ -128,17 +144,83 @@
 
     <script>
         const oils = [
-            { name: "檸檬 (Lemon)", title: "天真快樂", msg: "找回赤子之心！別把生活想得太複雜。現在的你需要的不是嚴謹的計畫，而是像孩子一樣去玩耍、去大笑。", q: "如果今天不考慮任何後果，哪一件『傻事』會讓你感到最純粹的開心？" },
-            { name: "薄荷 (Peppermint)", title: "思緒放鬆", msg: "給大腦吹一陣清涼的風。放下過度運轉的煩惱與壓力。當你不再緊繃，靈感自然浮現。", q: "你現在腦中循環的煩惱，如果想像成一陣風吹過，你還剩下什麼？" },
-            { name: "薰衣草 (Lavender)", title: "溫柔包容", msg: "允許自己停歇。修復疲憊的靈魂，在安靜中找回重新出發的力量。", q: "你上一次對自己說『辛苦了，你做得很好』是什麼時候？" },
-            { name: "乳香 (Frankincense)", title: "智慧連結", msg: "往內在尋找答案。外在動盪時更要回到內心的寧靜中心。這是一個與直覺對話、連結智慧的時刻。", q: "拋開所有人的期待後，你內心深處最渴望的方向是什麼？" },
-            { name: "樂C (R.C.)", title: "釋放與呼吸", msg: "拿回生命自主權。釋放胸口悶氣，找回屬於你自己的節奏感，別讓外界期待壓得你喘不過氣。", q: "生活中哪一件事，讓你覺得連『呼吸』都變得小心翼翼？" },
-            { name: "悠暢", title: "內在通暢", msg: "學習消化生活的酸甜苦辣。當你不再抗拒、學會接納，原本卡住的情緒都會轉化為養分。", q: "哪一段你不願面對的過去，其實是你現在最需要的養分？" },
-            { name: "淨化", title: "除舊佈新", msg: "掃除心靈的灰塵。如果你覺得能量沉重，現在是最好的斷捨離時機。清空舊負累，迎接新事物。", q: "如果你的心是一個房間，現在最需要被丟掉的是哪一個舊習慣？" },
-            { name: "盜賊 (Thieves)", title: "守護與界線", msg: "建立你的心理防禦。愛自己最好的方式是建立清晰的界線，守護好你的初衷，不輕易被動搖。", q: "你是否因為害怕讓別人失望，而一直允許別人踩在你的界線上？" },
-            { name: "勁舒", title: "活在當下", msg: "鬆開過度緊繃的發條。現在的你需要的不是衝刺，而是徹底放鬆。休息是為了更長遠的跨越。", q: "你此刻身體最緊繃的地方是哪裡？它在試圖告訴你什麼信息？" },
-            { name: "勇氣 (Valor)", title: "自信定位", msg: "站在改變的起點。你已經具備成功的條件，只需要對自己有信心。校準能量，勇敢跨出第一步。", q: "如果知道這一次絕對不會失敗，你最想做的那件事是什麼？" },
-            { name: "樂自在", title: "放鬆身心", msg: "讓緊繃的靈魂放個假！你不需要掌控每件事，放下對完美的執著，允許生命以最自在的方式流動。", q: "你需要承認哪一件事你其實無力掌控，並試著對它說『順其自然』？" }
+            { 
+                name: "檸檬 (Lemon)", title: "天真快樂", 
+                msg: "找回赤子之心！別把生活想得太複雜。現在你需要大笑。", 
+                use: "擴香機擴香或稀釋塗抹手腕嗅吸。(具光敏性)",
+                sci: "💡 芳療小科普：檸檬醛分子能刺激去甲腎上腺素，提升專注力並振奮情緒。",
+                q: "💬 靈魂提問：如果不考慮後果，哪件「傻事」會讓你最純粹的開心？" 
+            },
+            { 
+                name: "薄荷 (Peppermint)", title: "思緒放鬆", 
+                msg: "給大腦吹一陣清涼的風。放下過度運轉的煩惱。當不再緊繃，靈感自然浮現。", 
+                use: "嗅吸，或稀釋塗抹太陽穴與頸後。",
+                sci: "💡 芳療小科普：薄荷醇活化冷覺感受器，減輕大腦疲勞感，恢復清晰度。",
+                q: "💬 靈魂提問：你現在腦中循環的煩惱，若像風吹過，還剩下什麼？" 
+            },
+            { 
+                name: "薰衣草 (Lavender)", title: "溫柔包容", 
+                msg: "允許自己停歇。修復疲憊的靈魂，像被大地母親擁抱，在安靜中找回重新出發的力量。", 
+                use: "睡前擴香或滴於枕頭角，亦可搭配 V-6 植物油全身按摩。",
+                sci: "💡 芳療小科普：富含乙酸芳樟酯，平衡自主神經，引導大腦進入放鬆波。",
+                q: "💬 靈魂提問：你上一次對自己說「辛苦了，你做得很好」是什麼時候？" 
+            },
+            { 
+                name: "乳香 (Frankincense)", title: "智慧連結", 
+                msg: "往內在尋找答案。外在動盪時回到內心寧靜中心。與直覺對話、連結智慧。", 
+                use: "嗅吸或擴香使用，或護膚時加入一滴協助心境安定。",
+                sci: "💡 芳療小科普：含倍半萜烯成分，可影響邊緣系統與自律神經，帶來放鬆與情緒穩定。",
+                q: "💬 靈魂提問：拋開所有人的期待後，你內心深處最渴望的方向是什麼？" 
+            },
+            { 
+                name: "樂C (R.C.)", title: "釋放與呼吸", 
+                msg: "拿回生命自主權。釋放胸口悶氣，找回自己的節奏感，別被外界期待壓得喘不過氣。", 
+                use: "稀釋塗抹胸口背部，或淋浴時滴於地板利用蒸氣吸入。",
+                sci: "💡 芳療小科普：含桉油醇成分，生理助深呼吸，釋放潛意識被壓抑的焦慮。",
+                q: "💬 靈魂提問：生活中哪一件事，讓你覺得連「呼吸」都變得小心翼翼？" 
+            },
+            { 
+                name: "悠暢 (DiGize)", title: "內在通暢", 
+                msg: "學習消化生活的酸甜苦辣。不再抗拒、學會接納，卡住的情緒都會轉化為養分。", 
+                use: "順時針稀釋塗抹於腹部，協助身體與情緒的「消化」。",
+                sci: "💡 芳療小科普：模擬腸腦軸連結，氣味分子能舒緩因緊張引起的生理緊繃。",
+                q: "💬 靈魂提問：哪一段你不願面對的過去，其實是你現在最需要的養分？" 
+            },
+            { 
+                name: "淨化 (Purification)", title: "除舊佈新", 
+                msg: "掃除心靈的灰塵。現在是最好的斷捨離時機。清空舊負累，迎接新事物。", 
+                use: "可 24 小時擴香使用，有助於空間能量淨化；或嗅吸驅散負能量。",
+                sci: "💡 芳療小科普：含香茅醇分子，改善空氣負離子感，向大腦發出愉悅信號。",
+                q: "💬 靈魂提問：如果你的心是一個房間，現在最需要被丟掉的是哪一個舊習慣？" 
+            },
+            { 
+                name: "盜賊 (Thieves)", title: "守護與界線", 
+                msg: "建立你的心理防禦。愛自己最好的方式是建立清晰的界線，守護好你的初衷，不輕易被動搖。", 
+                use: "擴香或滴在口罩貼上使用，有助於環境殺菌，提高保護力。",
+                sci: "💡 芳療小科普：溫暖辛香成分刺激大腦杏仁核，強化安全感與防禦反應。",
+                q: "💬 靈魂提問：你是否因為害怕讓別人失望，而一直允許別人踩在你的界線上？" 
+            },
+            { 
+                name: "勁舒 (PanAway)", title: "活在當下", 
+                msg: "鬆開過度緊繃的發條。現在的你需要的不是衝刺，而是徹底放鬆。休息是為了更長遠的跨越。", 
+                use: "運動或久坐後按摩肌肉，將注意力拉回身體感知。亦能簡單的清理負能量。",
+                sci: "💡 芳療小科普：含冬青與丁香分子，冷熱交替感能分散痛覺傳導。",
+                q: "💬 靈魂提問：你此刻身體最緊繃的地方是哪裡？它在試圖告訴你什麼信息？" 
+            },
+            { 
+                name: "勇氣 (Valor)", title: "自信定位", 
+                msg: "站在改變的起點。你已具備成功條件，只需要對自己有信心。校準能量，勇敢跨出第一步。", 
+                use: "嗅吸後如香水塗抹於脈搏、耳後，重新找回平衡感與力量。亦可搭配 V-6 植物油沿脊椎按摩。",
+                sci: "💡 芳療小科普：平衡腦電圖頻率，提供地基感，協助前額葉決策更有信心。",
+                q: "💬 靈魂提問：如果知道這一次絕對不會失敗，你最想做的那件事是什麼？" 
+            },
+            { 
+                name: "樂自在 (Stress Away)", title: "放鬆身心", 
+                msg: "讓緊繃的靈魂放個假！不需掌控每件事，放下對完美的執著，允許生命自在流動。", 
+                use: "可隨身攜帶嗅吸，或滴入泡澡水中切斷焦慮思緒。",
+                sci: "💡 芳療小科普：調節 GABA 受體，降低心率與血壓，是天然壓力調節器。",
+                q: "💬 靈魂提問：你需要承認哪一件事你其實無力掌控，並試著對它說「順其自然」？" 
+            }
         ];
 
         let currentDegree = 0;
@@ -165,7 +247,9 @@
                 
                 document.getElementById('oil-name').innerText = `【${result.name}】—— ${result.title}`;
                 document.getElementById('oil-msg').innerText = result.msg;
-                document.getElementById('oil-question').innerText = `💬 靈魂提問：${result.q}`;
+                document.getElementById('oil-question').innerText = result.q;
+                document.getElementById('oil-usage').innerText = result.use;
+                document.getElementById('oil-science').innerText = result.sci;
                 resultBox.style.display = 'block';
             }, 4000);
         }
