@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心靈精油靈魂提問</title>
+    <style>
+        :root { 
+            --primary-gold: #d4af37; 
+            --bg-dark: #1a1a2e; 
+            --fb-blue: #1877f2;
+            --ig-pink: #e1306c;
+            --buy-gold: #fcc200;
+        }
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            background: radial-gradient(circle, #2e1a47 0%, #1a1a2e 100%);
+            color: #f0f0f0; display: flex; flex-direction: column;
+            align-items: center; min-height: 100vh; margin: 0; padding: 20px;
+        }
+        h1 { color: var(--primary-gold); text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); text-align: center; margin-bottom: 15px; }
+        .subtitle { 
+            font-size: 0.95rem; color: rgba(255,255,255,0.85); 
+            margin-bottom: 25px; max-width: 310px; text-align: center; 
+            line-height: 1.8; letter-spacing: 0.5px;
+        }
+        .wheel-container { position: relative; width: 320px; height: 320px; margin: 20px 0; }
+        #wheel {
+            width: 100%; height: 100%; border-radius: 50%;
+            border: 8px solid var(--primary-gold);
+            transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+            background: conic-gradient(
+                #ffb3ba 0deg 32.7deg, #ffdfba 32.7deg 65.4deg, #ffffba 65.4deg 98.1deg, 
+                #baffc9 98.1deg 130.8deg, #bae1ff 130.8deg 163.5deg, #eecbff 163.5deg 196.2deg, 
+                #ffd1dc 196.2deg 228.9deg, #c1e7ff 228.9deg 261.6deg, #d4f0f0 261.6deg 294.3deg, 
+                #f9e2ff 294.3deg 327deg, #fff0d4 327deg 360deg
+            );
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        .pointer {
+            position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 15px solid transparent;
+            border-right: 15px solid transparent; border-top: 30px solid var(--primary-gold);
+            z-index: 10;
+        }
+        .spin-btn {
+            background: linear-gradient(135deg, var(--primary-gold), #b8860b);
+            color: #fff; border: none; padding: 12px 45px; font-size: 1.2rem;
+            border-radius: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s; margin-top: 20px; font-weight: bold;
+        }
+        
+        #result-box {
+            max-width: 500px; margin-top: 30px; padding: 25px;
+            background: rgba(255, 255, 255, 0.1); border-radius: 15px;
+            backdrop-filter: blur(10px); display: none;
+            border-left: 6px solid var(--primary-gold);
+            animation: fadeIn 1s forwards;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .soul-question { color: #ffeb3b; font-style: italic; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; }
+
+        /* 左右分流按鈕區樣式 */
+        .split-cta-container { 
+            display: flex; gap: 10px; margin-top: 20px; margin-bottom: 20px; 
+        }
+        .split-btn {
+            flex: 1; text-decoration: none; padding: 12px 8px; border-radius: 10px;
+            font-size: 0.85rem; font-weight: bold; text-align: center;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.3s; line-height: 1.4;
+        }
+        .btn-left { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-right { background: rgba(212, 175, 55, 0.2); color: var(--buy-gold); border: 1px solid var(--primary-gold); }
+        
+        .cta-container { display: flex; flex-direction: column; gap: 10px; }
+        .cta-link {
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; padding: 10px; border-radius: 10px;
+            font-size: 0.9rem; font-weight: bold; transition: 0.3s;
+        }
+        .cta-fb { background: rgba(24, 119, 242, 0.15); color: #fff; border: 1px solid var(--fb-blue); }
+        .cta-ig { background: rgba(225, 48, 108, 0.15); color: #fff; border: 1px solid var(--ig-pink); }
+        .cta-link:hover, .split-btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+    </style>
+</head>
+<body>
+
+    <h1>心靈精油靈魂提問</h1>
+    <p class="subtitle">
+        請靜下心閉上眼睛深呼吸三次，<br>
+        然後在心中默念：<br>
+        「請植物能量引導我，看見內在的聲音。」<br>
+        抽出屬於你的靈魂指引。
+    </p>
+
+    <div class="wheel-container">
+        <div class="pointer"></div>
+        <div id="wheel"></div>
+    </div>
+
+    <button class="spin-btn" onclick="spinWheel()">點我開始抽籤</button>
+
+    <div id="result-box">
+        <h2 id="oil-name" style="color: var(--primary-gold); margin-top: 0;"></h2>
+        <p id="oil-msg" style="line-height: 1.6;"></p>
+        <div class="soul-question" id="oil-question"></div>
+
+        <div class="split-cta-container">
+            <a href="#" class="split-btn btn-left" onclick="alert('🌱 靈魂家人專屬學習區籌備中，敬請期待！'); return false;">
+                🏠 靈魂家人<br>啟程轉區
+            </a>
+            <a href="#" class="split-btn btn-right" onclick="alert('🎁 超優惠入門方案與精油介紹頁面建置中，敬請期待！'); return false;">
+                🛍️ 領取命定<br>超優惠方案
+            </a>
+        </div>
+
+        <div class="cta-container">
+            <a href="https://www.facebook.com/share/1AcfEpFxBM/?mibextid=wwXIfr" target="_blank" class="cta-link cta-fb">
+                🌈 更多心靈精油訊息：彩虹恩恩Aum
+            </a>
+            <a href="https://www.instagram.com/moirai_world?igsh=dmZqb2R4Y2xtNHN6&utm_source=qr" target="_blank" class="cta-link cta-ig">
+                🌲 占卜由「閻語森林」提供，歡迎追蹤
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const oils = [
+            { name: "檸檬 (Lemon)", title: "天真快樂", msg: "找回赤子之心！別把生活想得太複雜。現在的你需要的不是嚴謹的計畫，而是像孩子一樣去玩耍、去大笑。", q: "如果今天不考慮任何後果，哪一件『傻事』會讓你感到最純粹的開心？" },
+            { name: "薄荷 (Peppermint)", title: "思緒放鬆", msg: "給大腦吹一陣清涼的風。放下過度運轉的煩惱與壓力。當你不再緊繃，靈感自然浮現。", q: "你現在腦中循環的煩惱，如果想像成一陣風吹過，你還剩下什麼？" },
+            { name: "薰衣草 (Lavender)", title: "溫柔包容", msg: "允許自己停歇。修復疲憊的靈魂，在安靜中找回重新出發的力量。", q: "你上一次對自己說『辛苦了，你做得很好』是什麼時候？" },
+            { name: "乳香 (Frankincense)", title: "智慧連結", msg: "往內在尋找答案。外在動盪時更要回到內心的寧靜中心。這是一個與直覺對話、連結智慧的時刻。", q: "拋開所有人的期待後，你內心深處最渴望的方向是什麼？" },
+            { name: "樂C (R.C.)", title: "釋放與呼吸", msg: "拿回生命自主權。釋放胸口悶氣，找回屬於你自己的節奏感，別讓外界期待壓得你喘不過氣。", q: "生活中哪一件事，讓你覺得連『呼吸』都變得小心翼翼？" },
+            { name: "悠暢", title: "內在通暢", msg: "學習消化生活的酸甜苦辣。當你不再抗拒、學會接納，原本卡住的情緒都會轉化為養分。", q: "哪一段你不願面對的過去，其實是你現在最需要的養分？" },
+            { name: "淨化", title: "除舊佈新", msg: "掃除心靈的灰塵。如果你覺得能量沉重，現在是最好的斷捨離時機。清空舊負累，迎接新事物。", q: "如果你的心是一個房間，現在最需要被丟掉的是哪一個舊習慣？" },
+            { name: "盜賊 (Thieves)", title: "守護與界線", msg: "建立你的心理防禦。愛自己最好的方式是建立清晰的界線，守護好你的初衷，不輕易被動搖。", q: "你是否因為害怕讓別人失望，而一直允許別人踩在你的界線上？" },
+            { name: "勁舒", title: "活在當下", msg: "鬆開過度緊繃的發條。現在的你需要的不是衝刺，而是徹底放鬆。休息是為了更長遠的跨越。", q: "你此刻身體最緊繃的地方是哪裡？它在試圖告訴你什麼信息？" },
+            { name: "勇氣 (Valor)", title: "自信定位", msg: "站在改變的起點。你已經具備成功的條件，只需要對自己有信心。校準能量，勇敢跨出第一步。", q: "如果知道這一次絕對不會失敗，你最想做的那件事是什麼？" },
+            { name: "樂自在", title: "放鬆身心", msg: "讓緊繃的靈魂放個假！你不需要掌控每件事，放下對完美的執著，允許生命以最自在的方式流動。", q: "你需要承認哪一件事你其實無力掌控，並試著對它說『順其自然』？" }
+        ];
+
+        let currentDegree = 0;
+        let isSpinning = false;
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            const wheel = document.getElementById('wheel');
+            const resultBox = document.getElementById('result-box');
+            resultBox.style.display = 'none';
+
+            const randomExtra = Math.floor(Math.random() * 360);
+            const spinRounds = (Math.floor(Math.random() * 5) + 5) * 360; 
+            currentDegree += (spinRounds + randomExtra);
+            wheel.style.transform = `rotate(${currentDegree}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                const actualDegree = currentDegree % 360;
+                const perSlice = 360 / 11;
+                const index = Math.floor((360 - actualDegree + perSlice/2) / perSlice) % 11;
+                const result = oils[index];
+                
+                document.getElementById('oil-name').innerText = `【${result.name}】—— ${result.title}`;
+                document.getElementById('oil-msg').innerText = result.msg;
+                document.getElementById('oil-question').innerText = `💬 靈魂提問：${result.q}`;
+                resultBox.style.display = 'block';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
